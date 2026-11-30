@@ -15,6 +15,11 @@ or update `content/chronicle.json`. Maintainers integrate generated event data
 with map geometry and publish the Chronicle sheet. When timeline translations
 change, the affected generated views need refreshing as well.
 
+The React Chronicle reads new event coordinates from canonical
+[timeline place frontmatter](mdx-content.md#timeline-places). Legacy map
+exports still provide their existing point, route, and highlight data during
+the transition.
+
 For a new locale, maintainers also register it in the path generator and
 application configuration. The Chronicle generator currently has age-label text
 for `en`, `ar`, `ur`, and `bn`; adding another locale may require that label too.
@@ -37,6 +42,14 @@ Extracts events and generates a CSV file specifically formatted for Chronicle (p
 Extracts events data as JSON, which is then manually placed inside `storymap.geojson` files. Our backend uses this to generate the "Seerah Events Map" using a slider map.
 
 - **Output:** `Output/storymap-<lang>-events.json`
+
+### 4. `generate_timeline_studio.mjs`
+
+Run `pnpm generate-timeline-studio en` to generate a Studio package in
+`Output/learnseerah-en.timeline`. Pass `ar`, `ur`, or `bn` for translated
+events. The package contains notes, citations, and map points from the
+canonical English event files. Quran references become links in Studio notes.
+Run the generator again after editing MDX.
 
 ## Global Flags
 

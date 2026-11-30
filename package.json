@@ -2,6 +2,7 @@
   "name": "learn_seerah_content",
   "version": "1.0.0",
   "dependencies": {
+    "fflate": "0.8.3",
     "gray-matter": "^4.0.3",
     "rehype-stringify": "^10.0.1",
     "remark-parse": "^11.0.0",
@@ -11,6 +12,7 @@
   "scripts": {
     "generate-areas-geojson-data": "node --experimental-modules scripts/generate_areas_geojson_data.mjs",
     "generate-chronicle": "node --experimental-modules scripts/generate_chronicle.mjs",
+    "generate-timeline-studio": "node scripts/generate_timeline_studio.mjs",
     "generate-storymap-events-data": "node --experimental-modules scripts/generate_storymap_events_data.mjs",
     "sanitize-events-geojson": "node --experimental-modules scripts/sanitize-events-geojson.js"
   }

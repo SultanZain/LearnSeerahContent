@@ -27,6 +27,33 @@ Do not use HTML comments for these markers. Review each complete file, including
 frontmatter and questions, before pushing. For AI-assisted drafts, use the
 [prompt templates](translation-prompts.md) and perform the same human review.
 
+## Timeline places
+
+Keep the translated place name in `location`. Add geographic metadata to
+the matching English event under `content/timeline/en/` so every translation
+can use the same point through its stable event filename.
+
+```yaml
+location: "Cave of Hira', Makkah"
+place:
+  slug: "cave-of-hira"
+  countryCode: "SA"
+  latitude: 21.45735
+  longitude: 39.85919
+```
+
+Use a semantic, lowercase kebab-case place slug and an ISO 3166-1 alpha-2
+country code for the present-day coordinate. Reuse the same slug and
+coordinates wherever an event uses that place. Record decimal latitude and
+longitude separately. Keep the original display date, sources and event
+filename, even if the marker is a general location.
+
+The initial points come from the English Events StoryMap. Omit `place` when
+the location lacks verified coordinates or needs a route instead of a point.
+The migration journeys in `621-event-3` and `622-event-8` need route review.
+Editors should add new points to MDX. Legacy map assets still serve installed
+clients during the migration.
+
 ## Using the Quran Component in MDX
 
 You can now use the `<Quran />` component inside MDX files. It automatically detects the current locale of the application and displays the appropriate translated verse text.
