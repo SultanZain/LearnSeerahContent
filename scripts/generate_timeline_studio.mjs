@@ -67,8 +67,10 @@ files['timeline.json'] = strToU8(JSON.stringify({
   elements,
 }));
 files['manifest.json'] = strToU8(JSON.stringify({ format: 'timeline-package', version: 1 }));
-const directory = option === '--publish' ? 'paths/chronicle/' : 'Output/';
+const publish = option === '--publish';
+const directory = publish ? 'content/chronicals/' : 'Output/';
+const filename = (publish ? locale : 'learnseerah-' + locale) + '.timeline';
 const output = new URL(directory, root);
 await mkdir(output, { recursive: true });
-await writeFile(new URL('learnseerah-' + locale + '.timeline', output), zipSync(files, { mtime: new Date('2000-01-01T00:00:00Z') }));
-console.log('Exported ' + elements.length + ' events to ' + directory + 'learnseerah-' + locale + '.timeline');
+await writeFile(new URL(filename, output), zipSync(files, { mtime: new Date('2000-01-01T00:00:00Z') }));
+console.log('Exported ' + elements.length + ' events to ' + directory + filename);

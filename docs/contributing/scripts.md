@@ -50,7 +50,7 @@ Run `pnpm generate-timeline-studio en` to generate a Studio package in
 events. The package contains notes, citations, and map points from the
 canonical English event files. Quran references become links in Studio notes.
 The Generate Locale Paths workflow runs the same command with `--publish` for
-each locale, generating `paths/chronicle/learnseerah-<locale>.timeline` from
+each locale, generating `content/chronicals/<locale>.timeline` from
 the branch's current MDX. The workflow commits these files with the locale
 indexes. Changes to canonical English points refresh every locale. If a
 canonical event is deleted, any remaining translations of that event are

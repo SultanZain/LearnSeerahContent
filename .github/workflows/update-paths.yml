@@ -64,7 +64,7 @@ jobs:
       - name: Check for Changes
         id: check_changes
         run: |
-          git add -- paths/
+          git add -- paths/ content/chronicals/
           if ! git diff --cached --quiet; then
             echo "Changes detected"
             echo "has_changes=true" >> $GITHUB_OUTPUT
