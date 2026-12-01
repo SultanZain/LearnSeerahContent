@@ -49,7 +49,13 @@ Run `pnpm generate-timeline-studio en` to generate a Studio package in
 `Output/learnseerah-en.timeline`. Pass `ar`, `ur`, or `bn` for translated
 events. The package contains notes, citations, and map points from the
 canonical English event files. Quran references become links in Studio notes.
-Run the generator again after editing MDX.
+The Generate Locale Paths workflow runs the same command with `--publish` for
+each locale, generating `paths/chronicle/learnseerah-<locale>.timeline` from
+the branch's current MDX. The workflow commits these files with the locale
+indexes. Changes to canonical English points refresh every locale. If a
+canonical event is deleted, any remaining translations of that event are
+excluded on the next run. Web and mobile read these published archives through
+the web API at runtime.
 
 ## Global Flags
 
@@ -67,8 +73,8 @@ All three scripts support the following command-line flags to filter data dynami
 ## Running via pnpm
 
 Run from the repository root with Node.js and pnpm installed. Install dependencies
-with `pnpm install`. The scripts write to `./Output/` and do not create that
-directory themselves. Create it once before running them:
+with `pnpm install`. Create `./Output/` before running the legacy map and CSV
+commands:
 
 ```powershell
 New-Item -ItemType Directory -Force -Path Output
@@ -103,7 +109,7 @@ belong in timeline MDX so regeneration keeps the views consistent.
 
 The Generate Locale Paths workflow uses `.github/workflows/generate-paths.js` to
 write `paths/{locale}.json` and `paths/manifest.json`. It runs on relevant pushes
-to configured branches, including `dev`; it is separate from the map and Chronicle
-extraction commands above. Translators do not manually translate indexes or
-manifest hashes. New locale support must be added to `SUPPORTED_LOCALES` by
+to configured branches, including `dev` and `production`. It publishes the
+Studio archives through the generator above. Translators do not manually translate
+indexes or manifest hashes. New locale support must be added to `SUPPORTED_LOCALES` by
 maintainers before the workflow includes that language.

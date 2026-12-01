@@ -6,16 +6,19 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { strToU8, zipSync } from 'fflate';
 import matter from 'gray-matter';
 
-const locale = process.argv[2];
-if (!['en', 'ar', 'ur', 'bn'].includes(locale) || process.argv.length !== 3) {
-  throw new Error('Usage: pnpm generate-timeline-studio <en|ar|ur|bn>');
+const [locale, option, ...extra] = process.argv.slice(2);
+if (!['en', 'ar', 'ur', 'bn'].includes(locale) || (option !== undefined && option !== '--publish') || extra.length) {
+  throw new Error('Usage: pnpm generate-timeline-studio <en|ar|ur|bn> [--publish]');
 }
 
 const root = new URL('../', import.meta.url);
 const timeline = new URL('content/timeline/', root);
 const filePattern = /^(\d{1,4})-event-(\d+)\.mdx$/;
 const folder = new URL(locale + '/', timeline);
-const names = (await readdir(folder)).filter(name => filePattern.test(name)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+const canonicalNames = locale === 'en' ? null : new Set(await readdir(new URL('en/', timeline)));
+const names = (await readdir(folder))
+  .filter(name => filePattern.test(name) && (canonicalNames === null || canonicalNames.has(name)))
+  .sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
 if (names.length === 0) throw new Error('No timeline events found for ' + locale);
 
 const files = {};
@@ -64,7 +67,8 @@ files['timeline.json'] = strToU8(JSON.stringify({
   elements,
 }));
 files['manifest.json'] = strToU8(JSON.stringify({ format: 'timeline-package', version: 1 }));
-const output = new URL('Output/', root);
+const directory = option === '--publish' ? 'paths/chronicle/' : 'Output/';
+const output = new URL(directory, root);
 await mkdir(output, { recursive: true });
 await writeFile(new URL('learnseerah-' + locale + '.timeline', output), zipSync(files, { mtime: new Date('2000-01-01T00:00:00Z') }));
-console.log('Exported ' + elements.length + ' events to Output/learnseerah-' + locale + '.timeline');
+console.log('Exported ' + elements.length + ' events to ' + directory + 'learnseerah-' + locale + '.timeline');

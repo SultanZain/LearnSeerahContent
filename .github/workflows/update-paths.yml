@@ -13,6 +13,9 @@ on:
       - 'content/**/*'
       - '.github/workflows/update-paths.yml'
       - '.github/workflows/generate-paths.js'
+      - 'scripts/generate_timeline_studio.mjs'
+      - 'package.json'
+      - 'pnpm-lock.yaml'
   # Manual run: use this after bumping the APP_VERSION repo variable to regenerate
   # manifest.json (which carries the app's update-prompt version) without needing a
   # content change. Actions tab → this workflow → "Run workflow".
@@ -20,6 +23,10 @@ on:
 
 permissions:
   contents: write
+
+concurrency:
+  group: generate-content-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   generate-paths:
@@ -30,12 +37,20 @@ jobs:
         uses: actions/checkout@v3
         with:
           persist-credentials: false
-          fetch-depth: 0 
+          ref: ${{ github.ref }}
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v3
         with:
-          node-version: 20
+          node-version: 24
+
+      - name: Generate Studio archives
+        run: |
+          npm exec --yes --package pnpm@10.30.2 -- pnpm install --frozen-lockfile
+          for locale in en ar ur bn; do
+            node scripts/generate_timeline_studio.mjs "$locale" --publish
+          done
 
       - name: Generate Paths Files
         env:
@@ -44,33 +59,13 @@ jobs:
           # then run this workflow. Defaults to 0.0.0 if the variable is unset.
           APP_VERSION: ${{ vars.APP_VERSION }}
         run: |
-          # Copy the script from workflows folder to root if it exists
-          if [ -f ".github/workflows/generate-paths.js" ]; then
-            cp .github/workflows/generate-paths.js ./generate-paths.js
-          fi
-
-          # Ensure script exists
-          if [ ! -f "./generate-paths.js" ]; then
-            echo "Error: generate-paths.js not found!"
-            exit 1
-          fi
-
-          # Run the script
-          node generate-paths.js
-
-          # Debug: list generated files
-          if [ -d paths ]; then
-            echo "Generated files in paths/:"
-            ls -R paths/
-          else
-            echo "No paths/ directory created."
-          fi
+          GITHUB_SHA="$(git rev-parse HEAD)" node .github/workflows/generate-paths.js
 
       - name: Check for Changes
         id: check_changes
         run: |
-          # Check for any changes, including untracked files
-          if [ -n "$(git status --porcelain)" ]; then
+          git add -- paths/
+          if ! git diff --cached --quiet; then
             echo "Changes detected"
             echo "has_changes=true" >> $GITHUB_OUTPUT
           else
@@ -93,14 +88,8 @@ jobs:
         run: |
           git config user.name "LearnSeerah Bot"
           git config user.email "learnseerah[bot]@users.noreply.github.com"
-          # Stage all files under paths/ recursively, if they exist
-          if [ -d paths ]; then
-            git add paths
-            git commit -m "Update paths/{locale}.json [skip ci]" || echo "No changes to commit"
-            git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }} HEAD:${{ github.ref }}
-          else
-            echo "No paths/ folder to commit"
-          fi
+          git commit -m "Update generated content [skip ci]"
+          git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }} HEAD:${{ github.ref }}
 
       # Broadcast a "new content available" push to every install (FCM topic
       # `broadcast`). Gated to REAL pushes on the live branch that actually changed
