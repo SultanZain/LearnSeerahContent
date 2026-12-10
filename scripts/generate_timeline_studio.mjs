@@ -72,5 +72,6 @@ const directory = publish ? 'content/chronicals/' : 'Output/';
 const filename = (publish ? locale : 'learnseerah-' + locale) + '.timeline';
 const output = new URL(directory, root);
 await mkdir(output, { recursive: true });
-await writeFile(new URL(filename, output), zipSync(files, { mtime: new Date('2000-01-01T00:00:00Z') }));
+// ZIP stores local calendar fields. Keep them the same on CI and workstations.
+await writeFile(new URL(filename, output), zipSync(files, { mtime: new Date(2000, 0, 1) }));
 console.log('Exported ' + elements.length + ' events to ' + directory + filename);

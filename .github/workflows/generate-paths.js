@@ -114,11 +114,10 @@ function generatePaths() {
 }
 
 /**
- * Hash a file's content with SHA-256, returning the first 16 hex chars.
- * Short enough to be compact in the manifest, long enough to be collision-free.
+ * Hash the published file bytes. Keep 16 hex characters for manifest compatibility.
  */
 function hashFile(filePath) {
-    const content = fs.readFileSync(filePath, 'utf8');
+    const content = fs.readFileSync(filePath);
     return crypto.createHash('sha256').update(content).digest('hex').slice(0, 16);
 }
 
@@ -164,11 +163,7 @@ function generateManifest(commitSha) {
         }
     }
 
-    // 3. Chronicle metadata: the locale → Google-Sheets-CSV-URL map. If a locale
-    //    is re-pointed to a different sheet, this file's hash changes and the app
-    //    re-pulls that locale's CSV. (The CSVs live on Google Sheets, off-repo,
-    //    so they can't be hashed here; output/*.csv are local build artifacts the
-    //    app never reads, so they are intentionally NOT tracked.)
+    // 3. Installed clients use this metadata to find their Google Sheets CSVs.
     const chronicleMetadata = path.join(ROOT_DIR, 'chronicle.json');
     if (fs.existsSync(chronicleMetadata)) {
         files['content/chronicle.json'] = hashFile(chronicleMetadata);
@@ -181,6 +176,12 @@ function generateManifest(commitSha) {
         if (fs.existsSync(p)) {
             files[`paths/${locale}.json`] = hashFile(p);
         }
+    }
+
+    // Match the archive bytes used by the mobile content pack.
+    for (const locale of SUPPORTED_LOCALES) {
+        const archive = `${ROOT_DIR}/chronicals/${locale}.timeline`;
+        if (fs.existsSync(archive)) files[archive] = hashFile(archive);
     }
 
     const manifest = {

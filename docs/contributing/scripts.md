@@ -8,7 +8,8 @@ Install the locked dependencies from the repository root with
 **Publish content indexes and Chronicle archives** runs on content pushes to
 `dev` and `production`. It reads `content/timeline/{locale}/*.mdx` and commits
 `content/chronicals/{locale}.timeline`, `paths/{locale}.json` and
-`paths/manifest.json`. It supports `en`, `ar`, `bn` and `ur`.
+`paths/manifest.json`. The manifest hashes the Studio archives for offline packs.
+The workflow supports `en`, `ar`, `bn` and `ur`.
 
 Edit English place metadata to update map points across locales. Deleting an
 English event removes that event from each regenerated archive. Its translation
