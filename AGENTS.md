@@ -13,7 +13,7 @@ translator or maintainer to review.
 - For MDX, read [MDX content rules](docs/contributing/mdx-content.md).
 - For lessons, read [lesson structure](docs/lesson-authoring.md) and the writing
   rules at the start of [TRACKER.md](docs/TRACKER.md).
-- For generated data, read [Scripts & Data Generation](docs/contributing/scripts.md)
+- For publishing and map exports, read [the content tools guide](docs/contributing/scripts.md)
   and inspect the actual script before running it.
 
 Inspect the working tree and current branch first. Preserve the user's existing
@@ -26,9 +26,9 @@ inspection while clarification is pending.
 
 - English source content lives under `content/<type>/en/`; target translations
   live under `content/<type>/<locale>/` with identical filenames.
-- Translate `content/timeline/<locale>/*.mdx` for event text. Map event data and
-  Chronicle CSVs are derived from timeline files. Do not manually translate
-  `content/maps/*`, Chronicle exports/sheets, or `content/chronicle.json`.
+- Translate `content/timeline/<locale>/*.mdx` for event text. Map exports and
+  Studio archives derive from those files. Keep generated archives, map geometry
+  and legacy sheet URLs out of translation changes.
 - Translate lessons together with their matching sections. Section filenames and
   each lesson's `section` value are stable IDs. Translate section titles,
   summaries, guidebooks, and lesson `unit` display names. Reuse exactly the same
@@ -117,11 +117,11 @@ Stage the exact files in scope rather than everything in the working tree. Use
 clear commits/PR descriptions with locale, source revision, coverage, AI use,
 actual review/checks, and outstanding concerns. Use the repository's PR template.
 
-The generation commands in `package.json` are maintainer tools. They default to
-Arabic unless passed `-l <locale>` and write to `./Output/`; ensure the output
-directory exists if running them. These exports are not complete map files and
-are not automatically imported into Chronicle's sheets. Do not commit exports as
-manual translations or run notification/release tools for routine validation.
+The map commands in `package.json` default to Arabic and use `-l <locale>`.
+Create `Output/` before running them. Studio takes the locale as its positional
+argument. The publish workflow owns `content/chronicals/<locale>.timeline`.
+Use local exports for routine validation. Keep generated files out of translation
+PRs and leave release and notification jobs for maintainers.
 
 When changing docs or tooling, verify against repository files, keep instructions
 usable in the documented shell, and update links affected by your edits. Report

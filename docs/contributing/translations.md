@@ -56,7 +56,8 @@ language code; Indonesian examples use `id`.
 | `frontend/{locale}.json` | Translate UI string values, including strings inside arrays. Keep JSON keys, nesting, array order, and placeholders. Work manually or through GitLocalize. |
 | `changelogs/changelog-{locale}.mdx` | Translate release notes when they are included in your agreed scope. Keep version numbers, dates, and links. |
 | `content/maps/{locale}/*.geojson` | **No manual translation required.** Maintainers generate event text from the translated timeline and integrate it with map geometry. |
-| `content/chronicle.json` and Chronicle CSV/Google Sheets | **No separate event translation required.** Chronicle presents timeline data in another visualization format. Maintainers handle generated CSVs and their published sheet URLs. |
+| `content/chronicals/{locale}.timeline` | Generated Studio archives. Edit timeline MDX to change event text. |
+| `content/chronicle.json` | Legacy sheet URLs for installed clients. Keep these outside translation PRs. |
 | `paths/*.json`, including `paths/manifest.json` | Generated indexes and hashes, not translation files. Maintainers and the workflow handle these. |
 
 ### Translate timeline once for maps and Chronicle
@@ -67,7 +68,7 @@ The event text follows this flow:
 content/timeline/id/*.mdx
   -> Timeline
   -> generated event data for maps
-  -> generated CSV for Chronicle
+  -> Studio archive published for Chronicle
 ```
 
 If you see an incorrect translation in a map popup or Chronicle event, find and
@@ -75,12 +76,9 @@ correct its timeline source. Mention the affected visualization in your PR so
 maintainers can refresh its generated data. Map controls and Chronicle UI labels
 are still translated in `frontend/id.json`.
 
-The extraction scripts automate the conversion, but the current workflow still
-requires maintainers to integrate map exports and import Chronicle CSVs into
-Google Sheets. Merging timeline translations does not by itself complete those
-imports. Translators do not need to copy maps, edit coordinates, translate CSVs,
-or change `content/chronicle.json`. See [Scripts & Data Generation](scripts.md)
-for the maintainer handoff.
+The publishing workflow regenerates Chronicle archives after merge. Maintainers
+integrate event export text into the separate GeoJSON geometry when needed.
+[Content publishing and map exports](scripts.md)
 
 ### Translate lessons and sections together
 
@@ -395,7 +393,7 @@ remaining language review. Never claim that an AI check was a human review.
 - [ ] All quiz options are translated and the intended answer still works.
 - [ ] UI keys, nesting, array order, placeholders, and escapes are preserved.
 - [ ] I checked YAML/JSON syntax where applicable and reviewed the Git diff,
-      including new files. I did not include maps, CSVs, generated indexes, or
+      including new files. I did not include maps, Studio archives, generated indexes, or
       unrelated changes as manual translations.
 - [ ] My PR targets **`dev`** and states any source problems, fallback text,
       missing coverage, AI assistance, or pending fluent review honestly.
@@ -471,6 +469,6 @@ map, or Chronicle support. These integration steps can be coordinated alongside
 your first reviewed translation batch. Do not manually translate `paths/en.json`
 into `paths/id.json` or copy another language's Chronicle sheet URL.
 
-For an existing locale, the Generate Locale Paths workflow refreshes indexes
+For an existing locale, the content publishing workflow refreshes indexes
 when the relevant content is pushed to its configured branches, including `dev`.
 Translators should leave generated indexes and manifest hashes to that workflow.

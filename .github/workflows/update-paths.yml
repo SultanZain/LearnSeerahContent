@@ -1,4 +1,4 @@
-name: Generate Locale Paths
+name: Publish content indexes and Chronicle archives
 
 on:
   push:

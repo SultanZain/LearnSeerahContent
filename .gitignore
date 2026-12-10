@@ -3,6 +3,7 @@
 
 # Ignore the output folder
 /output/
+/Output/
 
 # Ignore log files
 *.log

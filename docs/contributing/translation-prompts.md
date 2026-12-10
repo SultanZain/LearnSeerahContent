@@ -35,7 +35,7 @@ Prioritize language and idioms native speakers naturally use, preserving the
 teaching intent and feeling rather than copying English wording.
 
 Timeline translations supply map and Chronicle event text. Do not propose manual
-translations of maps, Chronicle CSVs/sheets, or generated paths/manifest files.
+translations of map exports, Studio archives, legacy sheet URLs, or generated indexes.
 If the locale is new, identify maintainer registration needed for real UI testing.
 This is a planning request; do not edit files yet. If you cannot access the repo,
 tell me which docs and complete source files you need me to provide.
