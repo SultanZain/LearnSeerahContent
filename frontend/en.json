@@ -24,6 +24,12 @@
     "goBack": "Go Back"
   },
   "settingsPage": {
+    "notificationsTitle": "Notifications",
+    "storageTitle": "Storage and data",
+    "androidDownload": "Download the Android app",
+    "webReminders": "Schedule study reminders in the Android app.",
+    "offlineAutomatic": "Automatic downloads",
+    "storageError": "Could not change this setting. Try again.",
     "title": "Settings",
     "description": "Manage your application preferences.",
     "theme": "Theme",
@@ -41,27 +47,30 @@
     "preferredLanguageDescription": "Choose your preferred language for the application.",
     "languageTitle": "Select a Language",
     "languageDescription": "Your experience will be updated to the new language.",
-    "searchLanguages": "Search languages...",
     "cachingTitle": "Data & Performance",
-    "cachingDescription": "Choose how the app fetches data to balance speed and freshness.",
+    "discoverCacheTitle": "Discover Cache",
+    "discoverCacheDescription": "Clear recently viewed Discover cards. Bookmarked cards stay available offline.",
     "performanceModeLabel": "Performance Mode",
     "performanceModeDescription": "Caches data for faster page loads. Ideal for most users. Content is automatically refreshed every 5 days.",
     "freshnessModeLabel": "Freshness Mode",
     "freshnessModeDescription": "Always fetches the latest content. Use this if you need the most up-to-date information.",
-    "enableCacheConfirmTitle": "Enable Offline Mode?",
-    "enableCacheConfirmDesc1": "This will store data in your browser for faster loading.",
-    "enableCacheConfirmDesc2": "Content is automatically refreshed every 5 days. You can also manually clear the cache at any time to see the latest changes.",
     "enableCacheConfirmButton": "Enable",
     "cacheEnabledTitle": "Performance Mode Activated",
-    "cacheEnabledDescription": "The app will now cache data for faster loads.",
     "flushCacheButton": "Flush Cache Now",
     "flushCacheConfirmTitle": "Flush Cache?",
     "flushCacheConfirmDesc": "This will remove all cached application data, except for your settings and bookmarks. The app will reload to fetch the latest content from the server.",
     "cacheFlushedTitle": "Cache Cleared",
-    "cacheFlushedDescription": "Application cache has been flushed. The page will now reload.",
     "cancelButton": "Cancel",
     "reminders": {
-      "title": "Notification Reminders",
+      "retry": "Try again",
+      "editTitle": "Edit reminder",
+      "empty": "No study reminders yet",
+      "confirmRemove": "Remove this reminder?",
+      "saveFailed": "Could not update your reminders. Try again.",
+      "enableNotifications": "Allow notifications",
+      "loading": "Loading reminders…",
+      "remove": "Remove reminder",
+      "title": "Study reminders",
       "description": "Set daily or weekly reminders to continue your studies.",
       "ctaTitle": "Get Better Experience in the App",
       "ctaDescription": "Our desktop and mobile apps offer offline access, reminders, and a better experience. Download now!",
@@ -69,11 +78,8 @@
       "unsupportedPlatform": "Your platform is not currently supported for direct download. Please check our releases page.",
       "otherPlatformsLink": "See all platforms",
       "neverAgain": "Never show this again",
-      "permissionDeniedTitle": "Permission Denied",
       "permissionDeniedDesc": "You need to grant notification permissions in your system settings to enable reminders.",
       "addReminderButton": "Add Reminder",
-      "addDialogTitle": "Create a New Reminder",
-      "addDialogDesc": "Schedule a time to receive a notification to continue your learning journey.",
       "time": "Time",
       "repeat": "Repeat",
       "everyDay": "Every day",
@@ -87,199 +93,152 @@
         "7": "Sun"
       },
       "saveButton": "Save Reminder",
-      "addErrorTitle": "Could not add reminder",
       "addErrorDescDays": "Please select at least one day for the reminder.",
       "addErrorDescLimit": "You have reached the maximum of 5 reminders.",
-      "timeErrorTitle": "Invalid Time",
       "timeErrorDesc": "Please enter a valid time.",
-      "daysErrorTitle": "Invalid Days",
-      "daysErrorDesc": "Please select at least one day.",
-      "successAddTitle": "Success",
-      "successAddDesc": "Reminder added successfully!",
-      "successDeleteTitle": "Success",
-      "successDeleteDesc": "Reminder deleted successfully!",
-      "errorTitle": "Error",
-      "errorDesc": "Failed to add reminder. Please try again.",
       "streakReminderTitle": "Streak reminder",
       "streakReminderDesc": "A daily nudge to protect your streak",
       "pauseLabel": "Pause",
-      "pauseDay": "1 day",
-      "pauseWeek": "1 week",
-      "pauseForever": "Until I resume",
       "resumeButton": "Resume reminders",
-      "pausedTitle": "Reminders paused",
       "pausedDesc": "We’ll hold off until you resume.",
-      "resumedTitle": "Reminders resumed",
-      "resumedDesc": "Your reminders are back on.",
       "exactAlarmTitle": "Allow reminders on time",
       "exactAlarmDesc": "To make sure your reminders arrive at the exact time you chose — even when the app is closed — allow “Alarms & reminders” for Learn Seerah on the next screen.",
-      "exactAlarmCta": "Open settings",
-      "exactAlarmOn": "Reminders will arrive on time",
-      "exactAlarmOff": "Reminders may arrive late",
-      "exactAlarmDelayedNote": "Tap to let reminders fire at the exact time, even when the app is closed.",
       "oemHintTitle": "One more step for reliable reminders",
-      "oemHintBody": "Your phone aggressively closes apps to save battery, which can stop reminders from arriving when the app is closed. Please allow auto-launch / auto-start for Learn Seerah.",
       "oemHintSteps": {
         "xiaomi": "Open Settings → Apps → Manage apps → Learn Seerah → enable “Autostart”, and set Battery saver to “No restrictions”.",
         "oppo": "Open Settings → Apps → Learn Seerah → enable “Allow Auto Launch”, and set Battery usage to “Allow background activity”.",
         "vivo": "Open Settings → Battery → Background power consumption → allow Learn Seerah, and enable “Auto-start” in the Phone Manager.",
         "huawei": "Open Settings → Apps → Learn Seerah → enable “Auto-launch” and “Run in background”, and set it to “Manage manually”."
-      },
-      "oemHintGotIt": "I've done this",
-      "oemHintDismiss": "Don't show again"
-    },
-    "notifications": {
-      "titles": {
-        "morning": "Morning Vibes! ☕",
-        "afternoon": "Brain Boost Time! ⚡",
-        "evening": "Evening Wind Down 📘",
-        "night": "Still Awake? 👀"
-      },
-      "messages": {
-        "morning": "Good morning! It’s {time} — Let’s wake that brain gently... with Seerah ☀️",
-        "afternoon": "{time} already? Perfect moment to flex your brain muscles 💪",
-        "evening": "Ah, {time}... Golden hour for learning something soulful 🌇",
-        "night": "It's {time} and you’re still scrolling? 😅 C’mon, just one quick lesson before bed 😴"
-      },
-      "actions": {
-        "morning": {
-          "primary": "I’m In! 🚀",
-          "secondary": "Too Early 😵"
-        },
-        "afternoon": {
-          "primary": "Boost Me! ⚡",
-          "secondary": "Maybe After Tea ☕"
-        },
-        "evening": {
-          "primary": "Let’s Do This",
-          "secondary": "Tomorrow Sounds Better"
-        },
-        "night": {
-          "primary": "Alright, One Lesson 🌙",
-          "secondary": "Sleep Wins 😴"
-        }
-      },
-      "images": {
-        "morning": "morning",
-        "afternoon": "afternoon",
-        "evening": "evening",
-        "night": "night"
-      },
-      "streak": {
-        "title": "Keep your streak! 🔥",
-        "bodyAlive": "Keep your {n}-day streak alive — one quick lesson! 🔥",
-        "bodyStart": "Start a streak today — just one lesson! 🔥"
       }
     },
-    "update": {
-      "title": "NEW UPDATE IS AVAILABLE",
-      "description": "A new version is available with improvements and bug fixes.",
-      "updateButton": "Update Now"
+    "notifications": {
+      "reminder": {
+        "morning": {
+          "title": "A quiet start with the Seerah",
+          "body": "Good morning. A few minutes with the Seerah at {time}."
+        },
+        "afternoon": {
+          "title": "A moment for the Seerah",
+          "body": "It’s {time}. Take a short break and continue the journey."
+        },
+        "evening": {
+          "title": "Your evening Seerah",
+          "body": "It’s {time}. End the day with a few minutes of learning."
+        },
+        "night": {
+          "title": "One last lesson",
+          "body": "It’s {time}. A short Seerah lesson before you rest."
+        }
+      },
+      "streak": {
+        "title": "Keep your streak",
+        "bodyAlive": "You’re on a {n}-day streak. One quick lesson keeps it going.",
+        "bodyStart": "Start your streak today with one short lesson."
+      }
+    },
+    "appRelease": {
+      "available": "Version {version} is available.",
+      "openFailed": "Could not open the APK download. Try again.",
+      "releaseNotes": "Release notes",
+      "title": "App updates",
+      "installed": "Installed version {version}",
+      "check": "Check for updates",
+      "checking": "Checking for app updates…",
+      "current": "The app is up to date.",
+      "unavailable": "Could not check for the app release. Try again.",
+      "later": "Later",
+      "download": "Update Now"
     },
     "aboutAndSupport": "About & Support",
+    "uninstall": {
+      "title": "Uninstall LearnSeerah",
+      "description": "Uninstalling removes the app’s progress and downloads stored on this device. Android will ask you to confirm.",
+      "keep": "Keep app",
+      "action": "Uninstall",
+      "farewell": "We’ll miss you",
+      "feedbackPrompt": "What went wrong? Tell us what could have made LearnSeerah work better for you.",
+      "feedback": "Share feedback",
+      "failed": "Couldn’t open Android’s uninstall confirmation. Try again."
+    },
     "support": "Support",
     "privacyPolicy": "Privacy Policy",
     "aboutUs": "About Us",
     "privacyPolicyDescription": "Learn about how we handle your data and our commitment to your privacy.",
-    "offlineModeLabel": "Offline Mode",
-    "offlineLocaleTitle": "Download for offline access?",
-    "offlineLocaleDescription": "Get all {lang} content on your device so it works without internet.",
+    "offlineModeLabel": "Offline content",
     "offlineLocaleDownload": "Download now",
-    "offlineLocaleLater": "Not now",
-    "offlineLocaleHint": "You can download it anytime from Settings.",
-    "offlineLocaleBannerTitle": "{lang} isn’t available offline",
-    "offlineLocaleBannerDescription": "Download this language to use it without internet.",
-    "offlineModeDescription": "Downloads content to your device for a fully offline experience. Content is automatically synced when updates are available.",
-    "offlineSyncLatest": "Sync Latest Data",
-    "offlineChecking": "Checking...",
-    "offlineSyncing": "Syncing...",
-    "offlineReady": "Ready for Offline Use",
-    "offlineError": "Sync incomplete",
+    "offlineSyncLatest": "Update downloaded content",
+    "offlineError": "Download couldn’t finish",
     "offlineStatusReady": "Available offline",
     "offlineStatusContentUpdated": "Content updated {when}",
-    "offlineStatusLastChecked": "Last checked {when}",
     "offlineStatusChecking": "Checking for new content…",
     "offlineStatusDownloading": "Downloading content…",
-    "offlineStatusDownloadingDetail": "Keep the app open until this finishes.",
     "offlineStatusNotDownloaded": "Not yet available offline",
-    "offlineStatusNotDownloadedDetail": "Download this language to read it without internet.",
-    "offlineUpToDate": "Everything is up to date",
-    "offlineUpToDateDescription": "Your offline content already matches the latest version.",
+    "offlineDownload": {
+      "preference": "Keep this language ready to read offline and use saved content first.",
+      "queued": "Waiting for another download…",
+      "preparing": "Getting content ready…",
+      "files": "{done} of {total} files",
+      "saved": "Your previously downloaded content is still available offline.",
+      "close": "Close download details",
+      "dismiss": "Dismiss",
+      "resources": {
+        "lessons": "Lessons and guides",
+        "quizzes": "Quizzes",
+        "references": "References",
+        "glossary": "Glossary",
+        "maps": "Map data",
+        "timeline": "Timeline",
+        "chronicle": "Chronicle",
+        "search": "Search indexes"
+      }
+    },
     "appearance": "Appearance",
     "widget": {
       "title": "Home Screen Widget",
       "description": "Keep your streak in sight. Add a widget to your home screen and never miss a day.",
-      "cardCta": "Add to Home Screen",
-      "guideTitle": "Add the Streak Widget",
-      "guideSubtitle": "See your streak every time you unlock your phone.",
       "sizeLabel": "Pick a size",
       "sizeSmall": "Small",
       "sizeMedium": "Medium",
       "sizeLarge": "Large",
-      "previewLabel": "Preview",
       "addNow": "Add to Home Screen",
       "adding": "Opening…",
-      "addedTitle": "Almost there!",
       "addedDescription": "Confirm the placement on your home screen to finish.",
       "manualTitle": "Add it manually",
-      "manualSubtitle": "Your launcher does the placing — just a few taps.",
       "step1": "Touch and hold any empty spot on your home screen.",
       "step2": "Tap Widgets, then find LearnSeerah.",
       "step3": "Drag the Streak widget where you want it.",
-      "done": "Got it",
-      "close": "Close",
-      "previewStreakDays": "{n} day streak",
-      "previewLabelText": "Day streak",
       "widgetMessages": {
         "newcomer": [
-          "Begin your journey\nthrough the Seerah.",
-          "Your first step\nis waiting for you.",
-          "Every great journey\nstarts with one lesson.",
-          "Open the first chapter —\nyour path begins here."
+          "Start with one lesson.",
+          "Your first lesson is ready."
         ],
         "on_track": [
-          "Beautiful work today —\nkeep building your journey.",
-          "Consistency today,\nimpact forever.",
-          "Another step forward,\nanother day of growth.",
-          "{n} days of learning —\nmay Allah bless your dedication.",
-          "Small steps today,\ngreat barakah tomorrow.",
-          "Your consistency is inspiring —\nkeep moving forward."
+          "You’re done for today.",
+          "Your streak grew today."
         ],
         "pending": [
-          "Today's lesson is waiting —\nkeep your streak alive.",
-          "Just a few minutes today\nkeeps your journey going.",
-          "Pick up where you left off —\nyour streak is still alive.",
-          "One lesson today\nis all it takes."
+          "One lesson keeps it going.",
+          "Your next lesson is ready."
         ],
         "last_chance": [
-          "Last chance today —\ndon't break your streak.",
-          "The day is almost over —\nyou're only one step away.",
-          "Keep your hard-earned streak —\nfinish a quick lesson.",
-          "Your streak needs you —\nmake today count."
+          "Keep your streak today.",
+          "There’s time for one lesson."
         ],
         "missed_1_2": [
-          "You paused today —\ndon't give up now.",
-          "One missed day\ndoesn't define your journey.",
-          "Tomorrow is a fresh start —\nyour path is still here.",
-          "Welcome back anytime —\nlet's continue together."
+          "Start again with one lesson.",
+          "A fresh start awaits."
         ],
         "missed_3_7": [
-          "It's okay, everyone slips —\ncome back stronger.",
-          "Every comeback begins\nwith a single lesson.",
-          "The Seerah is patient —\nand so is your journey.",
-          "It's never too late\nto continue your path."
+          "Pick up where you left off.",
+          "One lesson gets you back."
         ],
         "missed_7plus": [
-          "Your streak rested —\nrevive it today.",
-          "Every expert begins again —\nturn today into Day 1.",
-          "A fresh beginning awaits —\nthe best time to restart is now.",
-          "Your path is ready\nwhenever you return."
+          "Start your next streak.",
+          "Ready when you are."
         ],
         "milestone": [
-          "{n} days of learning —\na truly remarkable journey.",
-          "MashaAllah — {n} days\nof beautiful consistency.",
-          "{n} days on this path —\nbarakah in your learning.",
-          "You reached {n} days —\nAlhamduliLlah, keep it up."
+          "You made it to {n} days.",
+          "{n} days of steady learning."
         ]
       }
     }
@@ -330,7 +289,7 @@
     "goalCompleteLesson": "Complete one lesson",
     "goalViewTimeline": "View a timeline event",
     "goalExploreMaps": "Explore the maps",
-    "goalAllDone": "All done for today! 🎉",
+    "goalAllDone": "All done for today!",
     "verse": {
       "arabic": "وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِّلْعَالَمِينَ",
       "translation": "And We have not sent you, [O Muhammad ﷺ], except as a mercy to the worlds.",
@@ -418,11 +377,11 @@
       "Unstoppable",
       "Legendary"
     ],
-    "goalReachedMsg": "Goal smashed — {n} days strong! Keep the fire alive 🔥",
-    "continueStreakMsg": "Do a lesson today to continue your streak 🔥",
+    "goalReachedMsg": "Goal smashed — {n} days strong! Keep the fire alive.",
+    "continueStreakMsg": "Do a lesson today to continue your streak.",
     "milestoneLines": [
-      "🔥 {d} days down — your {n}-day badge lands {date}!",
-      "On fire! Hit {n} days by {date} to level up 🚀",
+      "{d} days down — your {n}-day badge lands {date}!",
+      "On fire! Hit {n} days by {date} to level up.",
       "Keep going — just {r} more days to your {n}-day milestone!",
       "{d}-day streak and climbing — {n} days unlocks {date}!"
     ],
@@ -516,7 +475,7 @@
     "totalLabel": "Total",
     "selectedLabel": "Your answer",
     "correctAnswerLabel": "Correct answer",
-    "resultPerfect": "Flawless! Every answer correct 🎉",
+    "resultPerfect": "Flawless! Every answer correct.",
     "resultGreat": "Brilliant work — you really know this!",
     "resultGood": "Nicely done — keep building your knowledge.",
     "resultKeepGoing": "Good effort — review and try again to master it.",
@@ -541,23 +500,27 @@
   },
   "bookmarksPage": {
     "title": "Bookmarks",
-    "description": "Quickly revisit your saved Seerah articles, terms, maps, and quizzes. Your personalized learning space on LearnSeerah for easy access during your study.",
-    "noBookmarks": "You have no bookmarked items yet.",
+    "description": "Return to the lessons, passages, and places you’ve saved.",
     "bookmarkedOn": "Bookmarked on:",
     "bookmark": "Bookmark",
     "bookmarked": "Bookmarked",
-    "type": "Type:",
-    "view": "View",
-    "remove": "Remove"
+    "remove": "Remove",
+    "removeConfirmTitle": "Remove bookmark?",
+    "removeConfirmDescription": "This bookmark will be removed from your saved content.",
+    "emptyTitle": "No bookmarks yet",
+    "emptyDescription": "Tap the bookmark icon on something you want to revisit. It’ll be here when you come back.",
+    "readErrorTitle": "Couldn’t open your bookmarks",
+    "readErrorDescription": "Your saved bookmarks are still on this device. Try opening them again.",
+    "added": "Saved to bookmarks",
+    "removed": "Bookmark removed",
+    "undo": "Undo",
+    "changeFailed": "Couldn’t update your bookmarks. Try again."
   },
   "searchPage": {
     "title": "Search",
     "description": "Enter a term below to search.",
-    "resultsFor": "Results for",
     "noResults": "No results found for your query.",
     "noResultsFound": "No results found.",
-    "pleaseEnterQuery": "Please enter a search term to find content.",
-    "searchButton": "Search",
     "searchStartTyping": "Start typing to search...",
     "loadingInitialData": "Loading initial data...",
     "close": "Close",
@@ -574,6 +537,7 @@
     "GeorgianNotation": "CE",
     "loadingTimeline": "Loading Timeline...",
     "loadMoreEvents": "Load More Events",
+    "previousTimelineYear": "Previous Timeline Year",
     "nextTimelineYear": "Next Timeline Year",
     "endOfTimeline": "You've reached the end of the timeline.",
     "age": "Age:",
@@ -639,16 +603,18 @@
     "editOnGithubButton": "Edit on GitHub",
     "editInCMSButton": "Edit in CMS",
     "cancelButton": "Cancel",
-    "editButtonLabel": "Edit"
+    "editButtonLabel": "Edit",
+    "editInCMSHint": "Use the visual editor.",
+    "editOnGithubHint": "Propose a change in the content repository.",
+    "reportHint": "Send a correction or report a problem.",
+    "openError": "This link could not be opened. Please try again."
   },
   "mapsPage": {
     "title": "Interactive Seerah Map",
     "description": "Discover the key locations and regions from the Seerah of Prophet Muhammad ﷺ using interactive maps, historical context, and detailed geographical insights.",
-    "readMore": "Read More Details",
     "openMap": "Open Map",
     "ceNotation": "CE",
     "loadingDetails": "Loading details...",
-    "errorLoadingDetails": "Error loading details:",
     "eventsAtLocation": "View Events here till {year} CE",
     "noEventsForLocation": "No events listed for this location.",
     "legendsModalTitle": "Map Legends",
@@ -656,7 +622,10 @@
     "legendDefaultArea": "Area",
     "legendDefaultMarker": "Location",
     "legendAreasTitle": "Highlighted Areas",
-    "markerLegendMarker": "Target Location Indicator",
+    "legendMarkersTitle": "Map Markers",
+    "legendEmpty": "No legend items for this year.",
+    "copyLink": "Copy link",
+    "coordinates": "Coordinates",
     "searchPlaceholder": "Search by name, title or ID...",
     "searchStartTyping": "Start typing to find locations...",
     "futureEra": "Later Era",
@@ -734,21 +703,25 @@
     "offlineDesc": "Connect to the internet to load the Quran widget here.",
     "readManually": "Read Quran {verse}"
   },
-  "offline": {
-    "noticeTitle": "Internet Required",
-    "noticeDesc": "{feature} requires an active internet connection to load dynamic external resources and map tiles.",
-    "tryAgain": "Try Again",
-    "downloadTitleChecking": "Checking for Updates",
-    "downloadTitleUpdating": "Updating Assets",
-    "downloadTitleReady": "Ready to go!",
-    "downloadTitleFailed": "Update Failed",
-    "downloadDescChecking": "Checking for updates on Github...",
-    "downloadDescUpdating": "Please wait while we download the latest content for an optimal offline experience.",
-    "downloadDescReady": "All offline content has been successfully updated.",
-    "notifySyncTitle": "Updating offline content",
-    "notifySyncBody": "{done} of {total} files · {percent}%",
-    "notifyDoneTitle": "Offline content updated",
-    "notifyDoneBody": "The latest lessons are ready to use offline."
+  "contentState": {
+    "loading": "Loading content…",
+    "retry": "Try again",
+    "offline": {
+      "title": "No internet connection",
+      "description": "Connect to Wi-Fi or mobile data, then try again."
+    },
+    "network": {
+      "title": "Couldn’t connect",
+      "description": "Check your connection and try again."
+    },
+    "timeout": {
+      "title": "Loading took too long",
+      "description": "Try again to continue where you left off."
+    },
+    "unavailable": {
+      "title": "Couldn’t load this content",
+      "description": "Try again in a moment."
+    }
   },
   "discoverPage": {
     "title": "Discover",
@@ -760,6 +733,9 @@
     "like": "Like",
     "save": "Save",
     "saved": "Saved",
+    "bookmarkSaved": "Saved to bookmarks",
+    "bookmarkRemoved": "Removed from bookmarks",
+    "undo": "Undo",
     "next": "Next",
     "share": "Share",
     "export": "Export",
