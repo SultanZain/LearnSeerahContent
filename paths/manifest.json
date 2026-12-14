@@ -1,7 +1,7 @@
 {
-  "commit": "a2226f4c304d20e77f9fa03689843494e59ed7a6",
-  "generatedAt": "2026-12-14T11:21:34.944Z",
-  "appVersion": "2.0.3",
+  "commit": "8b45ffed0871a1d950afb1047795dec5d02a7c6a",
+  "generatedAt": "2026-12-14T11:29:31.023Z",
+  "appVersion": "3.0.0",
   "files": {
     "content/lessons/en/lesson-1.mdx": "e61a3dc1a0dab3cb",
     "content/lessons/en/lesson-2.mdx": "be537216579e8f8c",
