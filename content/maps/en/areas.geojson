@@ -415,6 +415,14 @@
             "age": "50",
             "year": 620,
             "eventId": 3
+          },
+          {
+            "title": "The Expedition of Abdullah ibn Jahsh to Nakhlah",
+            "location": "Nakhlah (Between Makkah and Taif)",
+            "date": "2 AH | Rajab | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 2
           }
         ]
       },
@@ -538,6 +546,70 @@
             "date": "1 AH | Rabi' al-Awwal | 622 CE",
             "age": "54",
             "year": 622,
+            "eventId": 11
+          },
+          {
+            "title": "The Changing of the Qibla",
+            "location": "Medina",
+            "date": "2 AH | Sha'ban | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 3
+          },
+          {
+            "title": "The Obligation of Fasting in Ramadan",
+            "location": "Medina",
+            "date": "2 AH | Sha'ban | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 4
+          },
+          {
+            "title": "The Obligation of Zakat al-Fitr",
+            "location": "Medina",
+            "date": "2 AH | Ramadan | 624 CE",
+            "age": "54",
+            "year": 624,
+            "eventId": 5
+          },
+          {
+            "title": "The Expedition of Umayr ibn Adi against Asma bint Marwan",
+            "location": "Medina (Banu Khatmah)",
+            "date": "2 AH | Ramadan | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 6
+          },
+          {
+            "title": "The Death of Ruqayyah (may Allah be pleased with her)",
+            "location": "Medina",
+            "date": "2 AH | Ramadan | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 8
+          },
+          {
+            "title": "The Expedition of Salim ibn Umayr against Abu Afak",
+            "location": "Medina (Banu Amr ibn Awf)",
+            "date": "2 AH | Shawwal | 624 CE",
+            "age": "54",
+            "year": 624,
+            "eventId": 9
+          },
+          {
+            "title": "The Battle of Banu Qaynuqa",
+            "location": "Medina",
+            "date": "2 AH | Shawwal | 624 CE",
+            "age": "54",
+            "year": 624,
+            "eventId": 10
+          },
+          {
+            "title": "The Battle of as-Sawiq (Ghazwat as-Sawiq)",
+            "location": "Al-Urayd & Qarqarat al-Kudr",
+            "date": "2 AH | Dhu al-Hijjah | 624 CE",
+            "age": "54",
+            "year": 624,
             "eventId": 11
           }
         ]
@@ -893,6 +965,14 @@
             "age": "54",
             "year": 623,
             "eventId": 1
+          },
+          {
+            "title": "The Expedition of Sa’d ibn Abi Waqqas to Rabigh",
+            "location": "Rabigh (Hijaz)",
+            "date": "2 AH | Rajab | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 1
           }
         ]
       },
@@ -984,6 +1064,34 @@
         "coordinates": [
           38.7646,
           23.7374
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "badr",
+        "name": "Badr (Wells of Badr)",
+        "title": "The Great Battle of Badr",
+        "marker": "/images/markers/sword.webp",
+        "popupContent": "Badr, in present-day Al-Madinah Province, Saudi Arabia, is the historic site of the Great Battle of Badr (17 Ramadan, 2 AH / 624 CE). The battle took place around the wells of Badr, where the Muslim army confronted the Quraysh. This decisive victory became a major turning point in early Islamic history.",
+        "year": 624,
+        "events": [
+          {
+            "title": "The Great Battle of Badr (Ghazwat Badr al-Kubra)",
+            "location": "Badr (Between Makkah and Medina)",
+            "date": "2 AH | Ramadan | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 7
+          }
+        ]
+      },
+      "geometry": {
+        "coordinates": [
+          38.766667,
+          23.733333
         ],
         "type": "Point"
       }

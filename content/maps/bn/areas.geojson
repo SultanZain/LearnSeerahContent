@@ -989,6 +989,34 @@
     {
       "type": "Feature",
       "properties": {
+        "id": "badr",
+        "name": "বদর (বদরের কূপসমূহ)",
+        "title": "মহান বদরের যুদ্ধ",
+        "marker": "/images/markers/sword.webp",
+        "popupContent": "বদর, বর্তমান সৌদি আরবের মদিনা প্রদেশে অবস্থিত একটি ঐতিহাসিক স্থান। এখানে ২ হিজরির ১৭ রমজান (৬২৪ খ্রিষ্টাব্দে) মহান বদরের যুদ্ধ সংঘটিত হয়। বদরের কূপগুলোর নিকটে এই যুদ্ধ সংঘটিত হয়, যেখানে মুসলিম বাহিনী মক্কার কুরাইশ বাহিনীর মুখোমুখি হয়। এই নির্ণায়ক বিজয় ইসলামের ইতিহাসে একটি গুরুত্বপূর্ণ মোড় হিসেবে বিবেচিত হয়।",
+        "year": 624,
+        "events": [
+          {
+            "title": "The Great Battle of Badr (Ghazwat Badr al-Kubra)",
+            "location": "Badr (Between Makkah and Medina)",
+            "date": "2 AH | Ramadan | 624 CE",
+            "age": "55",
+            "year": 624,
+            "eventId": 7
+          }
+        ]
+      },
+      "geometry": {
+        "coordinates": [
+          38.766667,
+          23.733333
+        ],
+        "type": "Point"
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "id": "buwat",
         "name": "Buwat (Near Yanbu')",
         "title": "Buwat (Near Yanbu')",

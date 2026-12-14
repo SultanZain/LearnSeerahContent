@@ -3,6 +3,7 @@
 Install the locked dependencies from the repository root with
 `pnpm install --frozen-lockfile`.
 
+
 ## Publish Studio archives and content indexes
 
 **Publish content indexes and Chronicle archives** runs on content pushes to
@@ -14,6 +15,11 @@ The workflow supports `en`, `ar`, `bn` and `ur`.
 Edit English place metadata to update map points across locales. Deleting an
 English event removes that event from each regenerated archive. Its translation
 files can be removed in the same change. [Timeline places](mdx-content.md#timeline-places)
+
+Check translated place metadata with `pnpm sync-timeline-places`, then apply it
+with `pnpm sync-timeline-places -- --write`. Events without a translation are
+reported and skipped. `pnpm generate-timeline-places` writes the place inventory
+to `output/places.md`.
 
 Generate a local Studio archive with `pnpm generate-timeline-studio en`. Open
 `Output/learnseerah-en.timeline` in Timelines Studio. Pass the locale you need.

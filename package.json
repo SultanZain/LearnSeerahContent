@@ -8,7 +8,9 @@
   "scripts": {
     "generate-areas-geojson-data": "node --experimental-modules scripts/generate_areas_geojson_data.mjs",
     "generate-timeline-studio": "node scripts/generate_timeline_studio.mjs",
+    "generate-timeline-places": "node scripts/generate-timeline-places.mjs",
     "generate-storymap-events-data": "node --experimental-modules scripts/generate_storymap_events_data.mjs",
-    "sanitize-events-geojson": "node --experimental-modules scripts/sanitize-events-geojson.js"
+    "sanitize-events-geojson": "node --experimental-modules scripts/sanitize-events-geojson.js",
+    "sync-timeline-places": "node scripts/sync-timeline-places.mjs"
   }
 }
