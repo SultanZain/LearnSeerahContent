@@ -138,6 +138,10 @@
     },
     "appRelease": {
       "available": "Version {version} is available.",
+      "summary": "A smoother, faster way to keep learning.",
+      "availableTitle": "A new version is ready",
+      "whatsNew": "What's new",
+      "whatsNewSummary": "Reading, performance and reliability improvements throughout the app.",
       "openFailed": "Could not open the APK download. Try again.",
       "releaseNotes": "Release notes",
       "title": "App updates",
@@ -147,7 +151,8 @@
       "current": "The app is up to date.",
       "unavailable": "Could not check for the app release. Try again.",
       "later": "Later",
-      "download": "Update Now"
+      "download": "Update",
+      "close": "Close"
     },
     "aboutAndSupport": "About & Support",
     "uninstall": {
